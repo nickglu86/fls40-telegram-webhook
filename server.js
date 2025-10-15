@@ -17,11 +17,13 @@ const app = express();
 app.use(bodyParser.json());
 
 app.post(`/bot${TOKEN}`, (req, res) => {
+  console.log('Webhook POST received:', req.body);
   bot.processUpdate(req.body);
   res.sendStatus(200);
 });
 
 bot.on('message', (msg) => {
+  console.log('Message received:', msg);
   if (msg.web_app_data) {
     const data = JSON.parse(msg.web_app_data.data);
     const text = `🏋️ Training: ${data.type}\nDuration: ${data.length} min\nEffort: ${data.effort}`;
